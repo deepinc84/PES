@@ -5,14 +5,14 @@ export const dynamic = 'force-dynamic'
 
 export async function GET() {
   const [result, sitemap] = await Promise.all([
-    getTrustedSitePlan({ fresh: true }),
-    getTrustedSitemapState({ fresh: true }),
+    getTrustedSitePlan(),
+    getTrustedSitemapState(),
   ])
 
   return NextResponse.json(
     {
-      ok: result.ok,
-      status: result.status,
+      ok: result.ok && sitemap.ok,
+      status: sitemap.status === 'disabled' ? 'disabled' : !result.ok ? result.status : sitemap.status,
       httpStatus: result.httpStatus,
       error: result.error,
       site: result.sitePlan?.site
@@ -36,7 +36,7 @@ export async function GET() {
       },
     },
     {
-      status: 200,
+      status: sitemap.status === 'disabled' || (result.ok && sitemap.ok) ? 200 : 503,
       headers: { 'cache-control': 'private, no-store' },
     },
   )

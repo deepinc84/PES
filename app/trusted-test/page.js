@@ -1,4 +1,5 @@
-import { getTrustedSitePlan } from '@/lib/trusted-engine'
+import { getTrustedSitePlan, getTrustedPageOverride } from '@/lib/trusted-engine'
+import { TrustedManagedPage } from '@/components/trusted/managed-page'
 
 export const metadata = {
   title: 'Trusted Engine Integration Test',
@@ -19,7 +20,9 @@ const featureLabels = {
 }
 
 export default async function TrustedTestPage() {
-  const trusted = await getTrustedSitePlan({ fresh: true })
+  const override = await getTrustedPageOverride('/trusted-test')
+  if (override.active && override.mode === 'replace') return <TrustedManagedPage localSections={[]} override={override} />
+  const trusted = await getTrustedSitePlan()
   const plan = trusted.sitePlan
 
   return <section className="diagnostic-section">

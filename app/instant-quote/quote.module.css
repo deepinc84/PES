@@ -1,0 +1,29 @@
+.page{background:#f3f2f2;color:#211f20}
+.shell{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+.hero{background:radial-gradient(ellipse at 96% 0%,#691a20 0,transparent 56%),linear-gradient(125deg,#181517,#2d282a);color:#fff;padding:clamp(54px,8vw,100px) 0 clamp(90px,12vw,146px)}
+.hero h1{max-width:850px;font-size:clamp(2.5rem,7vw,5rem);margin:10px 0 12px}
+.kicker,.sectionMarker{font-weight:800;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase}
+.kicker{color:#ff9b9f;margin-bottom:0}
+.intro{max-width:560px;color:#e4dcdf;margin-bottom:0}
+.grid{margin-top:-48px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:20px;align-items:start}
+.form,.result{padding:clamp(21px,4vw,40px);border-radius:16px;box-shadow:0 12px 44px #211f2017}
+.form{background:#fff;border:1px solid #ded9da}
+.form h2,.result h2,.note h2{margin:0 0 20px;font-size:clamp(1.55rem,3vw,2.25rem)}
+.sectionMarker{color:#a61b24;margin:0 0 10px}
+.field{display:grid;gap:4px;margin-bottom:16px}
+.field label{font-weight:700}
+.field p{color:#655d60;margin:0;font-size:.87rem}
+.field select,.button{font:inherit;min-height:46px;width:100%;border-radius:8px}
+.field select{background:#fcfbfb;border:1px solid #a49b9f;color:#211f20;padding:6px 12px}
+.button{margin-top:4px;border:0;background:#b91c25;color:#fff;font-weight:800;padding:9px 14px;cursor:pointer}
+.button:hover{background:#97151c}
+.field select:focus-visible,.button:focus-visible{outline:3px solid #0b568e;outline-offset:3px}
+.result{background:linear-gradient(150deg,#292427,#181517);border:1px solid #4a3b40;color:#fff}
+.result .sectionMarker{color:#ff9b9f}
+.result p,.result li{color:#e4dcdf}
+.result .amount,.result .reviewTitle{font-size:clamp(1.4rem,4vw,2.25rem);font-weight:800;line-height:1.16;color:#fff}
+.result .disclaimer{border-top:1px solid #60565a;padding-top:16px;margin-bottom:0;font-size:.85rem}
+.note{padding-block:38px;max-width:700px}
+.note h2{font-size:1.35rem;margin-bottom:8px}
+.note p{margin-bottom:0;color:#655d60}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.shell{width:calc(100% - 28px)}}

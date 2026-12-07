@@ -1,6 +1,8 @@
 import { servicePages } from '@/data/site-content'
 import { getTrustedSitemapState, normalizeTrustedPath } from '@/lib/trusted-engine'
 
+export const dynamic = 'force-dynamic'
+
 const base = 'https://pt-electrical.com'
 
 function nativeEntries() {
@@ -53,16 +55,12 @@ export default async function sitemap() {
   for (const decision of state.entries) {
     if (decision.mode !== 'create' && decision.mode !== 'replace') continue
     const key = routeKey(decision.route)
+    // These URLs are owned by native pages or by non-public/diagnostic routes.
+    // An Engine response must not remove, overwrite, or newly index them.
+    if (entries.has(key) || /^\/(?:electrician-services|instant-quote|api|trusted-engine-renderer|trusted-test|project-media)(?:\/|$)/.test(key)) continue
 
-    if (!decision.indexable) {
-      entries.delete(key)
-      continue
-    }
-
-    const existing = entries.get(key)
-    const next = existing
-      ? { ...existing }
-      : { url: routeUrl(decision.route), changeFrequency: 'monthly', priority: 0.7 }
+    if (!decision.indexable) continue
+    const next = { url: routeUrl(decision.route), changeFrequency: 'monthly', priority: 0.7 }
 
     if (decision.lastmod) {
       const parsed = new Date(decision.lastmod)

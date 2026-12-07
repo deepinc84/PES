@@ -5,7 +5,7 @@ import { servicePages } from '@/data/site-content'
 import { getTrustedPageOverride } from '@/lib/trusted-engine'
 
 export function generateStaticParams() {
-  return Object.keys(servicePages).map((slug) => ({ slug: [slug] }))
+  return Object.keys(servicePages).filter(slug => slug !== 'electrical-inspections').map((slug) => ({ slug: [slug] }))
 }
 
 function routeForSlug(slug) {

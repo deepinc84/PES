@@ -1,3 +1,5 @@
+> Historical configuration. The new rollout supersedes the cached parked policy below with [the Platinum Engine fail-safe](PES_ENGINE_FAILSAFE.md). When Engine becomes unavailable or disabled, managed content is not served from an old cache.
+
 # PES parked-site cache policy
 
 Platinum Electrical Services (`pt-electrical.com`) is a low-change legacy Next.js website. Its public contractor-recommendation page contains a contextual link to Trusted Roofing & Exteriors. The goal is to keep that site indexable while minimizing unnecessary requests to the Trusted Engine / Supabase control plane.
@@ -19,3 +21,4 @@ Platinum Electrical Services (`pt-electrical.com`) is a low-change legacy Next.j
 **Operational caution:** An active remote page-override / sitemap decision may be visible for up to seven days after a change unless the revision is bumped. To immediately disable or replace published Engine content, bump the revision and redeploy. Do not use this parked policy for admin, user-specific, sensitive or transactional data.
 
 No Supabase tables, key material, DNS records, contact forms or legacy redirects were modified.
+
