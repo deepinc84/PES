@@ -1,4 +1,8 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
+import { getPlatinumEvidenceSources } from '@/app/electrician-services/evidence'
+import { collectAreaServiceLinks } from '@/lib/platinumEvidence.mjs'
+import { servicePages } from '@/data/site-content'
 import { Breadcrumbs, Cta } from '@/components/site'
 
 function text(value, fallback = '') {
@@ -72,6 +76,16 @@ function ProjectCard({ project }) {
   return <article className="project-index-card">{src ? <Link href={internalHref(project.href, `/projects/${project.slug}/`)} className="project-index-image"><img src={src} alt={text(project?.image?.altText, project.title)} loading="lazy" /></Link> : null}<div className="project-index-content"><p className="eyebrow dark">{text(project.serviceLabel, text(project.serviceKey, 'Electrical project').replace(/-/g, ' '))}</p><h3><Link href={internalHref(project.href, `/projects/${project.slug}/`)}>{text(project.title, 'Completed project')}</Link></h3>{project.summary ? <p>{project.summary}</p> : null}<Link className="text-link" href={internalHref(project.href, `/projects/${project.slug}/`)}>Explore project details →</Link></div></article>
 }
 
+async function NeighbourhoodServices({ area }) {
+  if (area?.scope !== 'neighborhood') return null
+  const links = collectAreaServiceLinks({ area, services: servicePages, sources: await getPlatinumEvidenceSources() })
+  if (!links.length) return null
+  return <nav className="link-panel" aria-label="Electrical services documented in this neighbourhood">
+    <h2>Electrical services documented here</h2>
+    {links.map(({ label, href }) => <Link href={href} key={href}>{label}<span aria-hidden="true">→</span></Link>)}
+  </nav>
+}
+
 export function TrustedServiceAreaPage({ page }) {
   const area = page?.area
   if (!area || typeof area !== 'object') return null
@@ -89,7 +103,7 @@ export function TrustedServiceAreaPage({ page }) {
     ],
   }
 
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><Breadcrumbs items={[{ label: 'Service Areas', href: '/service-areas/' }, { label: placeName }]} /><section className="page-hero"><div className="wrap"><p className="eyebrow">Service Area</p><h1>{placeName}</h1><p>{text(page?.site?.name, 'Our team')} has documented {area.projectCount} completed projects in this area. The work below is drawn from actual tenant project records, not generic location copy.</p></div></section><section className="section"><div className="wrap"><div className="service-area-summary"><div><p className="eyebrow dark">Local project evidence</p><h2>Electrical work documented in {placeName}</h2><p>These project records are used by Trusted Engine to connect real completed work with the areas the business actually serves.</p></div><div className="service-area-facts"><div><strong>{area.projectCount}</strong><span>documented projects</span></div><div><strong>{services.length}</strong><span>service types represented</span></div></div></div>{services.length ? <div className="service-area-tags">{services.map(service => <span key={service}>{service}</span>)}</div> : null}</div></section>{projects.length ? <section className="section offwhite"><div className="wrap"><div className="section-heading"><div><p className="eyebrow dark">Projects in this area</p><h2>Completed work in {placeName}</h2></div><Link className="text-link" href="/projects/">View all projects →</Link></div><div className="project-index-grid">{projects.map(project => <ProjectCard key={project.slug} project={project} />)}</div></div></section> : null}<section className="section"><div className="wrap"><div className="link-panel"><h2>Explore more service areas</h2><Link href={internalHref(area.allAreasHref, '/service-areas/')}>View all service areas<span>→</span></Link><Link href="/our-services/">View electrical services<span>→</span></Link></div></div></section><Cta /></>
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /><Breadcrumbs items={[{ label: 'Service Areas', href: '/service-areas/' }, { label: placeName }]} /><section className="page-hero"><div className="wrap"><p className="eyebrow">Service Area</p><h1>{placeName}</h1><p>{text(page?.site?.name, 'Our team')} has documented {area.projectCount} completed projects in this area. The work below is drawn from actual tenant project records, not generic location copy.</p></div></section><section className="section"><div className="wrap"><div className="service-area-summary"><div><p className="eyebrow dark">Local project evidence</p><h2>Electrical work documented in {placeName}</h2><p>These project records are used by Trusted Engine to connect real completed work with the areas the business actually serves.</p></div><div className="service-area-facts"><div><strong>{area.projectCount}</strong><span>documented projects</span></div><div><strong>{services.length}</strong><span>service types represented</span></div></div></div>{services.length ? <div className="service-area-tags">{services.map(service => <span key={service}>{service}</span>)}</div> : null}</div></section>{projects.length ? <section className="section offwhite"><div className="wrap"><div className="section-heading"><div><p className="eyebrow dark">Projects in this area</p><h2>Completed work in {placeName}</h2></div><Link className="text-link" href="/projects/">View all projects →</Link></div><div className="project-index-grid">{projects.map(project => <ProjectCard key={project.slug} project={project} />)}</div></div></section> : null}<section className="section"><div className="wrap"><Suspense fallback={null}><NeighbourhoodServices area={area} /></Suspense><div className="link-panel"><h2>Explore more service areas</h2><Link href={internalHref(area.allAreasHref, '/service-areas/')}>View all service areas<span>→</span></Link><Link href="/our-services/">View electrical services<span>→</span></Link></div></div></section><Cta /></>
 }
 
 export function TrustedServiceAreaIndexPage({ page }) {

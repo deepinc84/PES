@@ -1,5 +1,6 @@
 import { servicePages } from '@/data/site-content'
 import { getTrustedSitemapState, normalizeTrustedPath } from '@/lib/trusted-engine'
+import { archiveAreaSlugs, getPublicPriceHistory } from '@/lib/platinum-archive.server'
 
 export const dynamic = 'force-dynamic'
 
@@ -57,7 +58,7 @@ export default async function sitemap() {
     const key = routeKey(decision.route)
     // These URLs are owned by native pages or by non-public/diagnostic routes.
     // An Engine response must not remove, overwrite, or newly index them.
-    if (entries.has(key) || /^\/(?:electrician-services|instant-quote|api|trusted-engine-renderer|trusted-test|project-media)(?:\/|$)/.test(key)) continue
+    if (entries.has(key) || /^\/(?:electrician-services|instant-quote|quote-history|api|trusted-engine-renderer|trusted-test|project-media)(?:\/|$)/.test(key)) continue
 
     if (!decision.indexable) continue
     const next = { url: routeUrl(decision.route), changeFrequency: 'monthly', priority: 0.7 }
@@ -70,5 +71,10 @@ export default async function sitemap() {
     entries.set(key, next)
   }
 
+  const cards = await getPublicPriceHistory();
+  if (cards.length) {
+    const historyRoutes = ["/quote-history", ...archiveAreaSlugs(cards).map(slug => `/quote-history/${slug}`)];
+    for (const route of historyRoutes) entries.set(route, { url: routeUrl(route), changeFrequency: "monthly", priority: 0.6 });
+  }
   return Array.from(entries.values()).sort((a, b) => a.url.localeCompare(b.url))
 }

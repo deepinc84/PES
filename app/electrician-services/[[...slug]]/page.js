@@ -1,12 +1,13 @@
+import { Suspense } from 'react'
+import ServiceEvidence from '../evidence'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, Cta, PageHero } from '@/components/site'
 import { TrustedManagedPage, trustedMetadata } from '@/components/trusted/managed-page'
 import { servicePages } from '@/data/site-content'
 import { getTrustedPageOverride } from '@/lib/trusted-engine'
 
-export function generateStaticParams() {
-  return Object.keys(servicePages).filter(slug => slug !== 'electrical-inspections').map((slug) => ({ slug: [slug] }))
-}
+// Optional evidence is live-only; native copy still renders if Engine is disabled.
+export const dynamic = 'force-dynamic'
 
 function routeForSlug(slug) {
   return `/electrician-services/${slug}`
@@ -61,6 +62,10 @@ export default async function Service({ params }) {
           <p>Contact Platinum Electrical Services with details about your property, equipment and project timing so the work can be evaluated in context.</p>
         </section>
       ),
+    },
+    {
+      id: 'service-evidence',
+      node: <Suspense fallback={null}><ServiceEvidence route={route} /></Suspense>,
     },
     {
       id: 'cta',

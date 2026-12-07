@@ -1,11 +1,7 @@
 import Link from 'next/link'
 
-/**
- * Temporary accessible fallback for the supplied PES artwork. The binary brand
- * files were not included in this checkout; replace this contents-only fallback
- * with next/image when the approved horizontal artwork is mounted.
- */
-export function Logo() { return <Link className="logo" href="/" aria-label="Platinum Electrical Services Inc. home"><strong className="logo-pes">PES</strong><span className="logo-name"><b>PLATINUM</b><b>ELECTRICAL</b><b>SERVICES INC.</b></span></Link> }
+// Original PES artwork from the owner-approved V5.1 design archive.
+export function Logo() { return <Link className="logo" href="/" aria-label="Platinum Electrical Services Inc. home"><img className="logo-pes-original" src="/platinum/legacy-logo.png" width="400" height="64" alt="" /></Link> }
 
 function trustedLinks(value) {
   if (!Array.isArray(value)) return []
